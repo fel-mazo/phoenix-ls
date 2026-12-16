@@ -65,3 +65,7 @@ trash/
 !NEOVIM.md
 docs
 AGENTS.md
+
+# yoke: keep the config, ignore runtime state
+.yoke/*
+!.yoke/config.json

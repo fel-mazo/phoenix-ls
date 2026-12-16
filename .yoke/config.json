@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "price_per_million_prompt_tokens": 0.15,
+  "price_per_million_completion_tokens": 0.6,
+  "languages": ["elixir", "typescript"],
+  "default_branch": "main",
+  "aliases": {
+    "pro": "/model deepseek/deepseek-v4-pro-0813",
+    "flash": "/model deepseek/deepseek-v4.1-flash-1214"
+  }
+}
