@@ -4,6 +4,39 @@
 
 This is the `phoenix-ls` monorepo containing the Phoenix Pulse Language Server and editor extensions.
 
+## About this fork
+
+Personal fork of [phoenix-pulse/phoenix-ls](https://github.com/phoenix-pulse/phoenix-ls), maintained for my own use.
+
+**Why:** the latest published release (VS Code extension 1.3.0, 2025-10-26) does not link a LiveView to its
+colocated template (`foo_live.ex` + `foo_live.html.heex`). Every string `handle_event` then gets a false
+`Event "..." is never referenced by this LiveView or its templates.` hint until the `.heex` is opened. Upstream
+`main` holds an unreleased Elixir rewrite (1.4.0) that pairs sibling templates and drops that diagnostic. This
+fork builds and installs that rewrite locally.
+
+### Build and install (VS Code)
+
+Requires Elixir ≥ 1.17 and Node ≥ 16.
+
+```bash
+git pull upstream main                # sync with upstream
+npm install
+npm run package:vscode                # builds the prod escript server, then the .vsix
+code --install-extension packages/vscode-extension/phoenix-pulse-1.4.0.vsix --force
+```
+
+Then reload the VS Code window. Checks: `cd server && mix test` and `cd packages/vscode-extension && npx vitest run`.
+
+### Caveats
+
+- **Same extension id as upstream** (`onsever.phoenix-pulse`): if upstream publishes a higher version on the
+  Marketplace, VS Code auto-updates over this build. Rename `publisher`/`name` in
+  `packages/vscode-extension/package.json` to make it independent.
+- **The server is an escript**: it runs on the Erlang/Elixir found on VS Code's `PATH`. If it fails to start, set
+  `phoenixPulse.serverPath` or fix the `PATH` VS Code is launched with.
+- **Build through `npm run package:vscode`**: it runs `MIX_ENV=prod mix escript.build`, so `sourceror`
+  (dev/test only) stays out of the bundle.
+
 ## Packages
 
 ### [Phoenix LS Elixir Server](./server/apps/phoenix_ls/)
